@@ -1,0 +1,69 @@
+{
+  "name": "@local/dsh-session-dustbin",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "DSH session dustbin: delete sessions straight from the left sidebar session menu (next to rename / fork / archive) and manage archived sessions from Settings -> Plugins -> Configurable. Head-frame only: no session log is ever decoded.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Github-CJX/dsh-session-dustbin.git"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "session",
+    "dustbin",
+    "trash",
+    "plugin",
+    "dsh-plugin"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "docs",
+    "cordis.patch.yml",
+    "build-client.mjs",
+    "sync-profile.mjs",
+    "test-host.mjs",
+    "test-mount.mjs",
+    "smoke-client.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build-client.mjs",
+    "test": "node test-host.mjs",
+    "test:all": "node test-host.mjs && node test-mount.mjs && node smoke-client.mjs",
+    "sync": "node sync-profile.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.0.1",
+    "@deepseek-ai/dsh-settings": "0.1.0-rc.8",
+    "schemastery": "^3.18.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "react": "18.3.1",
+    "rolldown": "1.2.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-store",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  }
+}
